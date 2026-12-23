@@ -1,0 +1,888 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exceptional values of a prime sum for central binomial coefficients},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-377-prime-windows}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 377\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Exceptional values of a prime sum}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, Lean proofs and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.05}\setlength{\parskip}{2pt plus 1pt}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\g}{\gamma_0}
+\newcommand{\fract}[1]{\left\{#1\right\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exceptional values of a prime sum\\[3pt]
+for central binomial coefficients\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\small\href{\repo}{github.com/Javilop/erdos-377-prime-windows}}
+\end{center}
+
+\begin{abstract}
+Let \(f(n)\) be the sum of \(1/p\) over primes \(p\le n\) that do not divide
+\(\binom{2n}{n}\), and let \(\g\) be its classical mean. At a sequence of
+thresholds tending to \(\g\) from above, we determine the exceptional set
+up to a power saving. For each integer \(m\ge3\), almost every exceedance
+of \(\g+1/(m+1/2)\), in relative counting measure, comes from the
+largest prime \(r\le m\). The leading count is a base-\(r\) digit count.
+We also bound the number of \(n\le X\) with \(f(n)>1.184024400\)
+by \(O_\eps(X^\eps)\) for every \(\eps>0\). The proof combines
+a pointwise asymptotic for primes above \(\log n\), a covering argument
+for growing bases, and a slicing theorem for fixed bases.
+\end{abstract}
+
+\section{The exceptional set}
+For \(n\ge1\) put \(B_n=\binom{2n}{n}\), and write
+\[
+  \M(n)=\{p\text{ prime}:p\nmid B_n\},\qquad
+  f(n)=\sum_{\substack{p\le n\\p\in\M(n)}}\frac1p,\qquad
+  \g=\sum_{j\ge2}\frac{\log j}{2^j}.
+\]
+All logarithms are natural. Put \(\D_p=\{n\ge1:p\in\M(n)\}\) and
+\(\E(z)=\{n\ge1:f(n)>\g+z\}\).
+For odd primes write
+\[
+ d_p=\frac{\log((p+1)/2)}{\log p},\qquad b(p)=1-d_p.
+\]
+Let \(\triangle\) denote symmetric difference.
+\begin{theorem}\label{dominant}
+Let \(m\ge3\) be a fixed integer and \(r\) the largest prime at most \(m\).
+There is an \(\eta_m>0\) such that, uniformly for
+\[
+ \frac1{m+1}+\frac1{5m^2}\le z\le\frac1m-\frac1{5m^2},
+\]
+one has
+\[
+ \#\big((\E(z)\triangle\D_r)\cap[1,X]\big)
+       \ll_m X^{d_r-\eta_m}.
+\]
+The bound also holds with \([1,X]\) on the left replaced by an interval
+\(I\subseteq[1,X]\) of length \(H\), and \(X\) on the right replaced by \(H\),
+whenever
+\begin{equation}\label{local}
+ \log H\ge C_m(\log\log X)^2\log\log\log X
+\end{equation}
+for a sufficiently large constant \(C_m\) and sufficiently large \(X\).
+\end{theorem}
+The range includes \(z=1/(m+1/2)\). The short interval error is additive.
+
+\newpage
+\section{Consequences and the two ranges of primes}
+The exponent in Theorem~\ref{dominant} records a simple digital fact.
+Legendre's formula gives
+\begin{equation}\label{carry}
+ v_p(B_n)=\sum_{j\ge1}\floor{2\fract{n/p^j}}.
+\end{equation}
+Here the braces denote fractional part. Each summand is zero or one.
+Thus \(p\in\M(n)\) exactly when all these fractional parts are less than
+\(1/2\). Equivalently, all digits of \(n\) in base \(p\) lie in
+\(\{0,\ldots,\lfloor(p-1)/2\rfloor\}\), by the carry criterion.
+In particular \(2\notin\M(n)\).
+
+If \(r\) is odd, the number of members of \(\D_r\) below \(r^a\)
+is \(((r+1)/2)^a-1\). Comparing arbitrary \(X\) with consecutive
+powers of \(r\) gives \(\#(\D_r\cap[1,X])\asymp_r X^{d_r}\).
+Theorem~\ref{dominant} therefore determines the leading term even when
+the position of \(X\) between powers matters. For example, take \(m=4\)
+and \(z=2/9\). The relevant prime is 3. Below \(3^a\) the leading
+count is \(2^a-1\), with an error \(O((2-c)^a)\) for some \(c>0\).
+
+\begin{theorem}\label{high}
+For every \(\eps>0\),
+\[
+ \#\{1\le n\le X:f(n)>\g+71/105+3\cdot10^{-12}\}\ll_\eps X^\eps.
+\]
+The threshold is less than \(1.184024400\). Also, for each fixed
+\(0.647<z<71/105\),
+\[
+ \#\big((\E(z)\triangle(\D_3\cap\D_5\cap\D_7))\cap[1,X]\big)
+       \ll_{z,\eps} X^\eps .
+\]
+\end{theorem}
+The second estimate relates a level set to the coprimality condition
+\(\gcd(B_n,105)=1\) in Erd\H os problem 376. Its error can encompass
+an infinite set. These counts alone place no absolute bound on individual values of \(f\).
+The original question in \href{https://www.erdosproblems.com/377}{problem 377}
+asks for an absolute upper bound.
+
+\begin{theorem}\label{tail}
+As \(n\) tends to infinity through all integers,
+\[
+   \sum_{\substack{\log n<p\le n\\p\in\M(n)}}\frac1p=\g+o(1).
+\]
+In particular \(\liminf f(n)=\g\), and \(\g+1/p\) is a limit point of
+\(f\) for each odd prime \(p\).
+\end{theorem}
+
+For the lower limit, nonnegativity gives one inequality. The other
+follows from the density-one result of Erd\H os, Graham, Ruzsa and
+Straus \cite{egrs}. We give the limit point argument in
+Section~\ref{sec:limits}. The remaining input is a uniform count of
+simultaneously missing primes up to \(\log n\).
+
+\newpage
+\section{What has to be uniform}
+\begin{theorem}\label{dyads}
+Fix \(\delta,u>0\). There are \(R,C\) such that, if \(X\) is sufficiently
+large, \(I\subseteq[1,X]\) has length \(H\), and
+\(\log H\ge C(\log\log X)^2\log\log\log X\), then
+\begin{equation}\label{tail2}
+ \sum_{\substack{R\le p\le\log X\\p\in\M(n)}}\frac1p<u
+\end{equation}
+for all but at most \(H^\delta\) integers \(n\in I\).
+\end{theorem}
+For fixed finite sets of primes we use Corso and Shmerkin's theorem on
+intersections of invariant sets \cite{cs}. Its constants can depend on
+the bases. Theorem~\ref{dyads} allows us to fix those bases before using
+their theorem. Theorem~\ref{tail} then places the exceptional values of
+\(f\) within a prescribed small error of sums over those fixed primes.
+
+\paragraph{The moving bases.}
+If \(p\) is missing, every period \(p^j\) excludes a half-interval by
+\eqref{carry}. With many suitably separated primes in a short
+multiplicative interval, the sequences of logarithms \(j\log p\)
+come close to almost all the scales \(i\log 2\). This requires
+only a second moment in one real variable. In a block of \(k\)
+successive scales, the periods impose constraints on the same
+\(2^k\) cells. Allowing for period errors leaves at most \(1+2k\)
+surviving cells, uniformly over translations. This is the source of
+the arbitrary exponent in Theorem~\ref{dyads}. We prove it in
+Sections~\ref{sec:window}--\ref{sec:witness}.
+
+\paragraph{Earlier work.}
+The original paper \cite{egrs} gives the first two moments and convergence
+in density to \(\g\). Sander \cite{sander} evaluated the version
+weighted by \((\log p)/p\). In August 2025 Tao \cite{tao} suggested
+testing several leading digits within each prime range.
+Mori \cite{mori} proved \(f(n)\le5\log\log\log n+O(1)\), and a
+December 2026 summation by \texttt{ElonSG} \cite{elon} of Mori's
+Proposition 2 bounds the tail above \(\log n\) by \(O(1)\).
+This already gives the upper bound \(\log\log\log n+O(1)\).
+We use the same general analytic tools to identify the limit of that
+tail, proving the necessary estimates below. Our exceptional-set argument
+uses a different feature of the digits, the spacing between their scales.
+
+The \href{https://erdosproblemaday.com/report/377}{Erd\H os
+Problem a Day report} of 28 July 2026 identified the small-prime
+obstacle, cited Sander's result and found the maximum
+\(f(3250)=1.1792429057\ldots\) for \(n\le10^8\).
+Theorem~\ref{high} applies without a finite cutoff.
+
+\paragraph{Verification.}
+The finite covering argument in Section~\ref{sec:window}, including
+the passage from missing primes to constraints on cells, is formalized
+in Lean. Subsequent analytic estimates and the deductions involving
+dimension are mathematical arguments in the paper. Details and links
+are in Section~\ref{sec:scope}.
+
+\newpage
+\section{Half-period tests at nearby scales}\label{sec:window}
+Put \(B=2^k\) with \(k\ge1\). Consider a parent interval
+\([a,a+Bs)\), where \(a\ge0\) and \(s\ge1\) are integers. Its \(B\)
+children are the successive half-open intervals of length \(s\).
+
+\begin{lemma}\label{cells}
+For each \(i=1,\ldots,k\) put \(D=2^i\) and choose an integer period
+\(v_i>0\) with \(B|Ds-v_i|\le v_i\).
+At most \(1+2k\) children can contain an integer \(n\) satisfying
+\(\{n/v_i\}<1/2\) for every \(i\).
+\end{lemma}
+
+\begin{proof}
+Fix \(i\) and write \(v=v_i\), \(x=(n-a)/s\), \(r=\lfloor x\rfloor\).
+Choose an integer shift \(t=\lfloor Da/v\rfloor+2\) if \(v\le Ds\)
+and \(t=\lfloor Da/v\rfloor+1\) otherwise. Then
+\[
+             -1< r+t-Dn/v\le 2 .
+\]
+Indeed \(Dn/v=Da/v+x+(Ds/v-1)x\). The last summand has modulus
+less than one since \(0\le x<B\), and its sign determines the shift.
+Writing \(n=\ell v+(n\bmod v)\), a successful test implies that
+\(r+t-D\ell\) is an integer strictly between \(-1\) and \(D/2+2\).
+Consequently
+\begin{equation}\label{pad}
+                   (r+t)\bmod D < D/2+2.
+\end{equation}
+The shift is the same for all children of this parent.
+
+The previous tests repeat with period \(D/2\). The new test accepts
+a consecutive run of at most \(D/2+2\) residues on the circle. The
+first \(D/2\) contain just one copy of the previous survivors.
+At most two additional residues survive. Starting with one residue
+modulo one proves the claim.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{windows.pdf}
+\end{center}
+\noindent\textbf{Figure 1.} An example of \eqref{pad} with arbitrary
+shifts and \(k=5\). Each row shows the cells remaining after that test.
+Gold marks cells saved by the two extra residues at the current step.
+Nine cells survive, below the bound of eleven.
+
+\newpage
+\section{How often a power lies near a prescribed scale}\label{sec:scale}
+Write \(T=\log H\), \(V=\log\log X\). Assume \(V\) is large and
+\(T\ge C V^2\log V\) with \(C\ge1\). Take a dyadic \(P\) between
+\(R\) and \(\log X\). Put \(Q=\log P\) and
+\[
+        s_0=\max\{1,(P/T)Q\log Q\}.
+\]
+Fix a small \(w>0\). We consider \(M=\lceil A Q\rceil\) primes in
+\([P,2P)\) lying in one interval of length at most \(\lambda P\)
+and separated pairwise by at least \(s_0\). Here \(A\) is large
+and \(0<\lambda\le w<1/10\). Call this set of primes \(F\).
+
+\begin{lemma}\label{spacing}
+For any \(\theta>0\), by choosing \(\lambda\) sufficiently small,
+then \(A\) and \(R\) sufficiently large in terms of \(w,\theta\), the
+set of \(t\in[0,T]\) for which
+\[
+                 |t-j\log p|>w \qquad(p\in F,\ j\ge1)
+\]
+has length at most \(\theta T\), uniformly for all such \(F\).
+\end{lemma}
+
+\begin{proof}
+Use uniform probability on \([0,T]\). Let \(Z_p\) indicate a hit
+within \(w\) for the prime \(p\). Writing \(a=\log p\), we have
+\(\EE Z_p=2w/a+O(w/T)\). Consider distinct \(p>q\) and put
+\(b=\log q\), \(d=a-b\), so that
+\((p-q)/(2P)\le d\le\lambda\). Overlap of two intervals of radius
+\(w\) gives the triangular function
+\[
+  F_b(u)=\sum_{\ell\in\ZZ}(2w-|u-\ell b|)_+,\qquad
+  T\EE(Z_pZ_q)\le\sum_{j=1}^{J} F_b(jd),\quad
+  J=\floor{(T+w)/a}.
+\]
+We have counted full overlaps, including end effects and all
+integer translates for \(q\). In one period the integral is \(4w^2\)
+and the total variation is \(4w\). Comparing the sum multiplied by
+\(d\) with the integral on \([0,Jd]\) costs at most
+\(4wd(Jd/b+2)\), by summing \(d\) times the variation on each step.
+The integral differs from \(4w^2Jd/b\) by at most \(4w^2\). Consequently
+\[
+  \EE(Z_pZ_q)\le \frac{4w^2}{ab}
+       +O\left(\frac{wd}{ab}+\frac{w^2}{dT}\right).
+\]
+
+Put \(Z=\sum_{p\in F}Z_p\). Ordering the primes shows that
+\(\sum_{p\ne q}|\log(p/q)|^{-1}\le4PM(1+\log M)/s_0\).
+Since \(\EE Z\asymp wM/Q\), summing the covariances gives
+\begin{equation}\label{variance}
+ \Pr(Z=0)\le\frac{\operatorname{Var}Z}{(\EE Z)^2}
+ \ll \frac Q{wM}+\frac{\lambda}{w}+\frac QT+
+              \frac{P Q^2\log(2M)}{s_0TM}.
+\end{equation}
+All implied constants are absolute. For \(Q\) large in terms of \(A\)
+the last term is \(O(1/A)\). The prescribed choices give the result.
+\end{proof}
+
+\newpage
+\section{Counting the integers with many missing primes}\label{sec:witness}
+We prove Theorem~\ref{dyads}. Decrease \(\delta\) to be less than one
+if needed. Choose \(k\) so large that \(1+2k\le B^{\delta/4}\),
+where \(B=2^k\). Put \(w=1/(16B)\) and \(L=\lfloor T/\log B\rfloor\).
+
+\paragraph{One prescribed set of missing primes.}
+For a set \(F\) from Section~\ref{sec:scale}, call a block \(j\),
+\(0\le j<L\), good if, for every \(1\le i\le k\), some \(p\in F\) and
+integer \(e\ge1\) satisfy
+\[
+           |e\log p-(jk+i)\log 2|\le2w.
+\]
+At a failed grid point the interval of radius \(w\) about it, restricted
+to \([0,T]\), contains no hit within \(w\), and has length at least \(w\).
+These intervals are disjoint. By Lemma~\ref{spacing} there are at most
+\(\theta T/w\) bad blocks. Fix \(\theta>0\) small enough that this is
+at most \(\delta L/4\) for large \(H\), and now fix \(\lambda,A,R\).
+
+Cover \(I\) by at most \(B+2\) adjacent half-open intervals of length
+\(B^L\), aligned at multiples of that length. Descend from \(j=L-1\)
+to \(j=0\), splitting each parent into \(B\) children of length \(s=B^j\).
+In a good block, with \(D=2^i\), the period \(v_i=p^e\) satisfies
+\(B|Ds/v_i-1|\le B(\exp(2w)-1)\le1\).
+Every \(n\) with \(F\subseteq\M(n)\) passes the test by \eqref{carry}.
+Lemma~\ref{cells} keeps at most \(1+2k\) children, independent of the
+starting point of the parent. Allow all \(B\) children at bad blocks.
+The final cells have length one and integer endpoints, giving
+\[
+  \#\{n\in I:F\subseteq\M(n)\}
+     \le (B+2)(1+2k)^L B^{\delta L/4}
+     \le (B+2)H^{\delta/2}.
+\]
+
+\paragraph{Summing over the choices.}
+Partition each \([P,2P)\) into at most \(1+1/\lambda\) intervals of
+length at most \(\lambda P\). The number of choices of the block of
+primes and \(F\) over all these intervals is
+\(\exp(O_\delta(V^2))=H^{o(1)}\), since \(Q\le V\) and \(M\ll_\delta Q\).
+Thus the union of all the exceptional sets just counted has size at
+most \(H^\delta\) once \(X\) is large enough.
+
+Outside this union take a maximal \(s_0\)-separated set of missing
+primes within any one of the short intervals. It has fewer than \(M\)
+members. The intervals of radius \(s_0\) about those members cover
+all the missing primes there. Thus there are \(O_\delta(Qs_0)\)
+missing primes in the entire dyadic interval.
+For \(P\le T^2\) their reciprocal sum over all such dyadic intervals is
+\begin{equation}\label{short}
+ \ll_\delta \sum_{\substack{P\ge R\\ P\ \mathrm{dyadic}}}
+   \frac{\log P}{P}
+   +\frac{(\log T)^3\log\log T}{T}.
+\end{equation}
+Indeed, the second term sums \(O_\delta(Q^2\log Q/T)\) per interval.
+
+For \(P>T^2\) we have \(s_0\ge\sqrt P\). An interval of length \(2s_0\)
+contains \(O(s_0/\log s_0)\) primes by the elementary sieve estimate
+in Lemma~\ref{sieve}. This saves a factor \(Q\) in the preceding
+count. The cost in reciprocal mass is \(O_\delta(Q\log Q/T)\) per
+dyadic interval and \(O_\delta(V^2\log V/T)\) in total. First take
+\(R\) dyadic and sufficiently large for \eqref{short}, then \(C\)
+sufficiently large and then \(X\) sufficiently large. This proves
+\eqref{tail2} and completes the proof of Theorem~\ref{dyads}.
+
+\paragraph{Why the spacing matters.}
+Keeping all pairs of primes without a lower bound on their separation
+would lose the factor \(s_0\) in the denominator of~\eqref{variance}.
+The sparse selection loses this factor in the final count of missing
+primes. At the upper end of the range the interval sieve recovers
+enough of the loss for \eqref{local}.
+
+\newpage
+\section{Fixed primes and the leading count}\label{sec:finite}
+For an odd prime \(p\) recall \(b(p)=1-d_p\). More generally put
+\[
+ b(t)=\frac{\log(2t/(t+1))}{\log t},\qquad t\ge3,\qquad
+ b(S)=\sum_{p\in S} b(p), \qquad v(S)=\sum_{p\in S}\frac1p
+\]
+for a finite set \(S\) of odd primes.
+The function \(b(t)\) strictly decreases, since
+\(\log t/(t+1)<\log(3/2)\le\log(2t/(t+1))\).
+Also \(t b(t)\) strictly increases by monotonicity of both
+\(t/\log t\) and \(\log(2t/(t+1))\).
+
+\begin{lemma}\label{slice}
+For nonempty fixed \(S\), each \(\eps>0\), and every interval \(I\) of
+length \(H\ge2\),
+\[
+ \#\{n\in I\cap\NN:n\ge1,\ S\subseteq\M(n)\}
+ \ll_{S,\eps} H^{\max(0,1-b(S))+\eps}.
+\]
+\end{lemma}
+\begin{proof}
+Let \(A_p\) be the compact set of base-\(p\) fractions with all digits
+between 0 and \((p-1)/2\). This set lies in \([0,1/2]\), is invariant
+under multiplication by \(p\) modulo one and has dimension \(d_p\)
+by the disjoint self-similar construction.
+Put \(Q_p=p^{\lceil\log H/\log p\rceil}\), so \(H\le Q_p<pH\).
+Fixing \(a_p=\lfloor n/Q_p\rfloor\) costs at most two choices per prime.
+For each remaining \(n\), the base-\(p\) digit condition gives
+\[
+             n/H\ \in\ \bigcap_{p\in S}
+                \big((Q_p/H)A_p+a_pQ_p/H\big).
+\]
+Distinct primes are pairwise multiplicatively independent. The slopes
+are bounded by \(\max S\). Corso and Shmerkin \cite[Corollary 1.17]{cs}
+bound the covering number of this intersection at scale \(1/(4H)\),
+uniformly in the translations and these slopes, by the asserted power
+of \(H\). The points are \(1/H\)-separated. For one prime the same
+estimate follows by counting strings directly.
+\end{proof}
+
+Here and below we use the following consequence of Theorems~\ref{dyads}
+and \ref{tail}. For any prescribed \(u,\delta>0\), take \(R\) sufficiently
+large and fixed. On \(I\) as in Theorem~\ref{dyads} one has
+\begin{equation}\label{reduction}
+       |f(n)-\g-v(S_n)|<u,\qquad
+       S_n=\{p<R:p\in\M(n)\},
+\end{equation}
+apart from \(O_{u,\delta,R}(H^\delta)\) integers. Use tolerance \(u/2\)
+in~\eqref{tail2}, discard a bounded initial segment to ensure
+\(\log n\ge R\), and use error \(u/2\) for the tail above \(\log n\).
+The estimate is valid with any larger fixed \(R\).
+
+\begin{lemma}\label{price}
+Let \(m\ge3\) and \(r\) be as in Theorem~\ref{dominant}.
+If every prime of \(S\) exceeds \(m\) and
+\[
+                  v(S)>\frac{1}{m+1}+\frac1{6m^2},
+\]
+then \(b(S)>b(r)\) with a positive margin depending only on \(m\).
+\end{lemma}
+
+\begin{proof}
+For \(t\ge3\), \(v(S)\ge1/t\) implies \(b(S)\ge b(t)\). Indeed a
+prime at most \(t\) suffices. Otherwise sum
+\(b(p)\ge t b(t)/p\).
+If the smallest member of \(S\) is at most \(2m\), remove it and
+apply this observation to the remainder at \(t=6m^2\).
+If all primes exceed \(2m\), use \(b(p)\ge 2m b(2m)/p\).
+It is therefore enough to check
+\begin{equation}\label{margin}
+ b(2m)+b(6m^2)>b(r),\qquad \frac{2m}{m+1}b(2m)>b(r).
+\end{equation}
+For \(m\ge128\), Bertrand's postulate gives \(r\ge m/2\),
+so \(b(r)\le(7/6)\log2/\log m\).
+We have
+\[
+ \log(2m)\le\tfrac87\log m,\quad
+ \log(6m^2)\le\tfrac{17}7\log m,\quad
+ \log(4m/(2m+1))>0.99\log2.
+\]
+Use \(0.99(7/8+7/17)>7/6\) for the first inequality and
+\(0.99(256/129)(7/8)>7/6\) for the second.
+
+\newpage
+For smaller \(m\) take the following intervals \([a,h]\), each starting
+at a prime. The second column bounds \(b(a)\) from above. The last two
+columns bound the left sides of \eqref{margin} from below, by using
+\(h\) in the arguments of \(b\) and \(a\) in the prefactor.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(m\)& Upper bound & Sum & Product\\
+\midrule
+3--4 & .370 & .426 & .415\\
+5--6 & .318 & .374 & .411\\
+7--12 & .288 & .307 & .359\\
+13--22 & .242 & .264 & .329\\
+23--40 & .208 & .230 & .297\\
+41--70 & .181 & .206 & .271\\
+71--127 & .160 & .184 & .245\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the rounding can be checked by reducing logarithms
+to \([1,2]\) by powers of two and using
+\(\log x=2\sum_{j\ge0}y^{2j+1}/(2j+1)\), \(y=(x-1)/(x+1)\).
+After 24 terms the error is at most \(2y^{49}/(49(1-y^2))\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dominant}]
+Take \(u=1/(30m^2)\) in \eqref{reduction}, with \(R>m\).
+If \(S_n\) contains \(r\), then \(f(n)>\g+z\) outside the exceptions.
+For the reverse inclusion, any smaller odd prime \(p<r\) contributes
+at most \(O_p(H^{d_p})\) integers by the direct digit count in
+Lemma~\ref{slice}. We have \(d_p<d_r\). In the remaining case
+every prime of \(S_n\) exceeds \(m\), and
+\[
+             v(S_n)>z-u\ge 1/(m+1)+1/(6m^2).
+\]
+
+Lemmas~\ref{price} and \ref{slice} give a saving in the exponent
+uniform over these finitely many sets. Choose \(\eta_m>0\) smaller
+than a quarter of the minimum of \(d_r\), the two margins in
+\eqref{margin}, and all existing gaps \(d_r-d_p\) for \(3\le p<r\).
+Take \(\delta=d_r/2\) and use \(\eps=\eta_m\) in Lemma~\ref{slice}.
+Fix the constant in \eqref{local} according to Theorem~\ref{dyads}.
+This proves the short interval version, which includes the estimate
+up to \(X\) by using \(H=X-1\).
+\end{proof}
+
+\section{The three smallest odd primes}
+\begin{proof}[Proof of Theorem~\ref{high}]
+First bound \(v(S)\) for any finite set of odd primes with
+\(b(S)\le1\). If at least one of \(3,5,7\) is absent, consider the
+first absent prime in that order. The monotonicity of \(t b(t)\)
+gives the following respective bounds, each less than \(0.647\),
+\[
+ \frac1{5 b(5)},\qquad
+ \frac13+\frac{1-b(3)}{7 b(7)},\qquad
+ \frac13+\frac15+\frac{1-b(3)-b(5)}{11 b(11)} .
+\]
+Otherwise those three primes contribute \(71/105\), and the remaining
+budget is
+\[
+  0.02595 < b_*:=1-b(3)-b(5)-b(7)<0.02596 .
+\]
+For \(P_0=350\,000\,000\,000\), \(b(P_0)>0.02607\).
+Every additional prime exceeds \(P_0\), so their combined value is
+at most \(b_* /(P_0 b(P_0))<1/P_0\).
+The logarithm bounds after \eqref{margin} suffice for these inequalities.
+
+Use \eqref{reduction} on \([1,X]\) with \(\delta<\eps\) and
+\(u=5\cdot10^{-14}\). Since \(1/P_0+u<3\cdot10^{-12}\),
+the first exceptional set can only arise from sets \(S_n\)
+with \(b(S_n)>1\), apart from the errors already allowed.
+Lemma~\ref{slice} bounds their finite union by \(O_\eps(X^\eps)\).
+The series for \(\g\) gives \(\g<0.507833923\), by summing to
+\(j=64\) and bounding the rest using \(\log j\le j\).
+
+For the second assertion take \(u\) smaller than both
+\(z-0.647\) and \(71/105-z\), and \(R>7\). When \(b(S_n)\le1\),
+the level is exceeded precisely for a simultaneous miss of
+\(3,5,7\), subject to~\eqref{reduction}. Use the same estimate for
+the remaining sets.
+\end{proof}
+
+\newpage
+\section{An interval sieve and leading digits}
+We turn to Theorem~\ref{tail}. First we record an elementary form
+of the upper bound sieve, including the dependence on its level.
+
+\begin{lemma}\label{sieve}
+Let \(W\ge0\) on the positive integers in an interval \(I\) of length
+\(H\). For \(R\ge2\) suppose that
+\(\sum_{v\in I,\,q\mid v}W(v)=B/q+E_q\) for \(1\le q\le R^2\),
+with \(B\ge0\). Then
+\[
+ \sum_{\substack{p\in I\\p>R}}W(p)
+       \le \frac{B}{\log R}+\sum_{d,e\le R}|E_{[d,e]}|,
+ \quad [d,e]=\operatorname{lcm}(d,e).
+\]
+In particular any interval of length \(2s\), for \(s\ge2\), contains
+\(O(s/\log s)\) primes.
+\end{lemma}
+\begin{proof}
+With \(\mu,\varphi\) the M\"obius and Euler functions, put
+\[
+ G=\sum_{r\le R}\frac{\mu(r)^2}{\varphi(r)},\quad
+ \lambda_d=\frac dG \sum_{\substack{r\le R\\d\mid r}}
+       \frac{\mu(r/d)\mu(r)}{\varphi(r)}.
+\]
+Grouping the harmonic sum through \(R\) by radicals gives \(G\ge\log R\),
+since all integers of squarefree radical \(r\) have reciprocal sum
+\(1/\varphi(r)\). We have \(\lambda_1=1\) and \(|\lambda_d|\le1\).
+Indeed only squarefree \(d\) matter, and for those the latter inequality
+follows by counting the terms in \(G\) of the form \(r=ej\) with
+\(e\mid d,\ j\le R/d,\ (j,d)=1\), using
+\(\sum_{e\mid d}1/\varphi(e)=d/\varphi(d)\).
+The identity \((d,e)=\sum_{a\mid d,\,a\mid e}\varphi(a)\) and M\"obius
+inversion give
+\[
+ \sum_{d,e\le R}\frac{\lambda_d\lambda_e}{[d,e]}
+   =\sum_{a\le R}\varphi(a)
+    \left(\sum_{\substack{d\le R\\a\mid d}}\lambda_d/d\right)^2
+   =1/G.
+\]
+For \(v\) prime above \(R\) the square
+\((\sum_{d\le R,\,d\mid v}\lambda_d)^2\) equals one. Multiply by
+\(W(v)\), sum over \(I\), and expand. The last assertion uses \(W=1\),
+\(R=s^{1/4}\) for large \(s\), errors \(O(1)\), and \(O(R)\) small primes.
+\end{proof}
+
+Set \(L=\log n,\ Y=\log L\). On a short interval \([P,P+H)\), use
+\[
+ k=\floor{L/\log P},\quad H=P/k,\quad
+ W(v)=\prod_{m=1}^K g(n/v^{k-m}),\quad
+ g(x)=1+\tfrac12\sin(2\pi x)-\tfrac12\sin^2(2\pi x).
+\]
+We take integers \(1\le K<k\). The function \(g\) is nonnegative,
+at least one on \([0,1/2]\), and a trigonometric polynomial of degree
+two with mean \(3/4\) and sum of absolute Fourier coefficients \(3/2\).
+Consequently \(W(p)\ge1\) for \(p\in\M(n)\) by~\eqref{carry}.
+
+\newpage
+\section{Cancellation on a short interval}\label{sec:cancel}
+\begin{lemma}\label{shortlocal}
+Suppose \(k\ge100(K+4)^2,\ \log P\ge1000K\log k\).
+For \(q\le P^{1/(200K)}\), with \(N=H/q\),
+\[
+ \sum_{\substack{P\le v<P+H\\q\mid v}}W(v)
+ = (3/4)^K N+
+ O\left(1+2^K N\exp\left(-\frac{c\log P}{K2^K}\right)\right)
+\]
+for absolute constants, with \(c>0\).
+\end{lemma}
+\begin{proof}
+Put \(e(t)=\exp(2\pi it)\). A nonconstant term in the Fourier
+expansion has phase
+\[
+ F(u)=\sum_{m=1}^K b_m n/(qu)^{k-m},\qquad b_m\in\ZZ,\quad |b_m|\le2.
+\]
+Let \(l\) be the largest index with \(b_l\ne0\), and set
+\(A=|b_l|n/P^{k-l}\). Then \(P^l\le A\le2P^{l+1}\).
+Choose \(h=\lfloor\log A/\log N+3/2\rfloor\). Since
+\(\log N\ge (1-0.006/K)\log P\), we have
+\(2\le h\le K+4\) and \(N^{-3/2}\le A N^{-h}\le N^{-1/2}\).
+
+For \(qu\in[P,P+H)\), \(F^{(h)}\) has constant sign and absolute
+value comparable with \(A N^{-h}\), with absolute constants. Relative
+to this scale the last term contributes in absolute value
+\[
+ (qu/P)^{-k+l-h}\prod_{a=0}^{h-1}(1+(a-l)/k)\asymp1 .
+\]
+This follows since \(h(h+K)/k\) is bounded. Earlier terms have the
+same upper estimate with an extra factor \(2P^{m-l}\), of sum
+\(O(1/P)\).
+
+Take \(h-2\) differences with positive shifts at most
+\(D=\lfloor N^{1/(10h)}\rfloor\), keeping the intersection of the
+shifted intervals. The second derivative of the resulting phase
+is an integral of \(F^{(h)}\). Its absolute value is comparable to
+\(A N^{-h}\) times the product of the shifts. This scale \(\lambda\)
+lies in \([N^{-3/2},N^{-2/5}]\). The second derivative test bounds
+the last sum by \(O(N\sqrt\lambda+1/\sqrt\lambda)=O(N^{4/5})\).
+This includes \(h=2\) with no shifts.
+
+For \(0\le i<h-2\), let \(E_i\) be the maximal absolute sum at
+stage \(i\), divided by \(N\), with \(E_{h-2}\) defined likewise.
+Van der Corput differencing gives
+\(E_i^2\ll D^{-1}+E_{i+1}\) with an absolute constant
+\cite[Chapter 8]{ik}. The absolute factors stay bounded on iteration
+since \(\sum_{j\ge0}2^{-j}=2\). Thus
+\[
+ \left|\sum_{P\le qu<P+H}e(F(u))\right|
+ \ll N\exp\left(-\frac{c\log P}{K2^K}\right).
+\]
+The product's Fourier coefficient sum is at most \(2^K\). The
+constant term contributes \((3/4)^K(N+O(1))\).
+\end{proof}
+
+\newpage
+\section{Summing the middle range}
+Take \(R=P^{1/(400K)}\). Under the hypotheses of Lemma~\ref{shortlocal},
+Lemma~\ref{sieve} bounds the number of primes in \([P,P+H)\)
+belonging to \(\M(n)\) by
+\begin{equation}\label{sieveestimate}
+ \frac{H(3/4)^K}{\log R}+
+ O\left(R^2+2^K H(\log(2R))^3
+        \exp\left(-\frac{c\log P}{K2^K}\right)\right).
+\end{equation}
+Here \(\sum_{d,e\le R}1/[d,e]\ll(\log(2R))^3\) follows on writing
+\(d=ga,\ e=gb,\ (a,b)=1\).
+
+For \(L<x\le n\) put
+\[
+ j(x)=\left\lfloor\min\left(\log\frac{\log x}{Y},
+                               \log\frac{L}{\log x}\right)\right\rfloor .
+\]
+Each region \(j(x)=j\) consists of at most two intervals of total
+length at most two in the \(\log\log x\) coordinate. Cover each
+component by successive intervals of the preceding form, starting
+at its left endpoint and stopping once covered. The last interval may
+overshoot. Endpoints can be included for upper bounds.
+
+Take \(K=j\) for \(j\ge j_0\) with \(j_0\) a sufficiently large
+absolute integer. Each left endpoint \(P\) then satisfies
+\[
+     \log P\ge e^jY,\qquad e^j/2\le k\le L.
+\]
+Thus Lemma~\ref{shortlocal} applies. Both errors in
+\eqref{sieveestimate} are absorbed by the first term. Indeed
+\(R^2/H\le\exp(Y-(1-1/(200j))\log P)\), while the ratio of
+the second error to the first term is at most
+\(\exp(O(Y+j)-c(e/2)^jY/j)\). Each interval contributes
+\(\ll j(3/4)^j H/(P\log P)\) to the reciprocal sum. The last
+factor is comparable to the interval's length on the
+\(\log\log x\) scale, so each region costs \(O(j(3/4)^j)\).
+In particular, for fixed integer \(J\ge j_0\),
+\begin{equation}\label{middle}
+ \sum_{\substack{L^{\exp J}<p\le n^{\exp(-J)}\\p\in\M(n)}}\frac1p
+        \ll\sum_{j\ge J}j(3/4)^j .
+\end{equation}
+
+\paragraph{Near powers of \(\log n\).}
+Fix \(0<\alpha<1\), \(A_0>1+\alpha\) and a positive integer \(K\).
+On \(L^{1+\alpha}\le P\le L^{A_0}\) we have \(H\ge P^{\alpha/2}\).
+Take \(R=P^{\alpha/16}\), so \(q\le R^2\) gives \(N\ge P^{3\alpha/8}\).
+The same choice of \(h\) in Section~\ref{sec:cancel} gives
+\(2\le h\ll_\alpha K+1\). Both \(h\) and \(K\) stay bounded while
+\(k\) tends uniformly to infinity. The derivative comparison and
+differencing therefore give a saving \(P^{-c(\alpha,K)}\), with
+\(c(\alpha,K)>0\), in the nonconstant terms relative to \(N\).
+
+Applying the sieve and summing as above gives
+\[
+  \limsup_{n\to\infty}
+   \sum_{\substack{L^{1+\alpha}<p\le L^{A_0}\\p\in\M(n)}}\frac1p
+       \ll \alpha^{-1}(3/4)^K(1+\log A_0).
+\]
+The implied constant on the right is absolute, since only the sieve
+main term survives. Let \(K\to\infty\). The discarded range
+\(L<p\le L^{1+\alpha}\) has total reciprocal mass
+\(\log(1+\alpha)+o(1)\) by Mertens' theorem. Letting \(\alpha\)
+decrease to zero gives
+\begin{equation}\label{lower}
+   \sum_{\substack{L<p\le L^{A_0}\\p\in\M(n)}}\frac1p=o(1)
+          \quad\text{for each fixed } A_0>1 .
+\end{equation}
+
+\newpage
+\section{Fixed powers of the argument}
+Fix \(r\ge1\). We claim
+\begin{equation}\label{fixedr}
+   \sum_{\substack{n^{1/(r+1)}<p\le n^{1/r}\\p\in\M(n)}}\frac1p
+    = 2^{-r}\log(1+1/r)+o(1).
+\end{equation}
+For each fixed nonzero integer vector \((b_1,\ldots,b_r)\), Sander's
+estimate \cite[Lemma 1, p.~226]{sander} gives, for fixed
+\(0<\eta<1/(r(r+1))\),
+\[
+ \sum_{p\le t}e\left(\sum_{d=1}^r b_d n/p^d\right)
+   \ll_{r,\eta,\mathbf b} t^{1-c_{r,\eta,\mathbf b}}
+ \qquad(n^{1/(r+1)}\le t\le n^{1/r-\eta})
+\]
+with some \(c_{r,\eta,\mathbf b}>0\). To see the power saving, use
+\(k=r\) in that lemma with only nonzero frequencies, taking their
+largest absolute value as \(M\). The ratio
+\(\log t/\log(Mn)\) stays bounded below, and
+\(t^{(r+2)/2}n^{-1/2}\le t n^{-r\eta/2}\).
+The fixed powers of logarithms can be absorbed.
+
+Partial summation gives \(o(1)\) for the corresponding sum with
+weight \(1/p\) in the truncated interval. The upper endpoint we
+omitted costs \(O_r(\eta)+o(1)\) in reciprocal mass. Let \(\eta\)
+decrease to zero. By Mertens' theorem and the Weyl criterion, the
+joint fractional parts \(\{n/p^d\}\), \(1\le d\le r\), thus fall
+in the half cube \([0,1/2)^r\) with weighted mass as on the
+right of \eqref{fixedr}. For \(p>(2n)^{1/(r+1)}\) every higher
+power automatically passes the test in~\eqref{carry}. The resulting
+strip at the lower end costs \(o(1)\). This proves~\eqref{fixedr}.
+
+\begin{proof}[Proof of Theorem~\ref{tail}, first assertion]
+Split at \(L^{\exp J}\) and \(n^{\exp(-J)}\) for a fixed integer
+\(J\ge j_0\). Use \eqref{lower} and \eqref{middle} on the first
+two ranges above \(L\). The last range consists of finitely many
+shells from \eqref{fixedr} and at most one incomplete shell of cost
+\(O(e^{-J})+o(1)\). Let \(n\to\infty\), then \(J\to\infty\),
+and use
+\(\sum_{r\ge1}2^{-r}\log(1+1/r)=\sum_{j\ge2}2^{-j}\log j=\g\).
+\end{proof}
+
+\newpage
+\section{Conditioning on one missing prime}\label{sec:limits}
+We prove the remaining limit point assertion in a uniform form.
+Let \(X\) be large, \(L=\log X\), and \(3\le p\le L\) be prime.
+Take \(n\) uniformly from \(\D_p\cap[1,X]\). Then
+\begin{equation}\label{condition}
+ \Pr\big(\text{some prime }q\ne p,\ q\le L,\ q\in\M(n)\big)
+      \ll \exp\big(-c\sqrt L/\log L\big)
+\end{equation}
+for an absolute \(c>0\). In particular, \(f(n)-\g-1/p\) converges
+to zero in probability, uniformly over these choices of \(p\).
+
+\begin{proof}
+First take \(a=\lfloor L/\log p\rfloor+1\) independent digits
+uniformly in \(\{0,\ldots,(p-1)/2\}\) to form a random integer \(x\)
+in base \(p\). Conditioning on \(1\le x\le X\) costs at most a factor
+\(p\) in upper bounds, by considering strings with zero leading digit
+and excluding the all-zero string.
+
+For a distinct odd prime \(q\le L\), take
+\(b=\lfloor\eta\sqrt L/\log q\rfloor\) and \(M=q^b\) for a sufficiently
+small absolute \(\eta>0\). Then for \(0<h<M\),
+\[
+ \left|\EE e(hx/M)\right|=
+ \prod_{j=0}^{a-1}|D_p(p^jh/M)|,\quad
+ D_p(t)=\frac{2}{p+1}\sum_{d=0}^{(p-1)/2} e(dt).
+\]
+Write \(\|t\|\) for the distance to the nearest integer.
+Every block of \(\lceil\log M/\log p\rceil+1\) consecutive factors
+has one with \(\|t\|\ge1/(2p)\). Indeed the distances are at least
+\(1/M\) and multiply by \(p\) while smaller than \(1/(2p)\).
+
+Such a factor has modulus at most some absolute \(\rho<1\). For
+\(\|t\|\ge2/p\) the geometric sum gives at most \(1/2\). For
+\(u=p\|t\|\in[1/2,2]\) the modulus converges uniformly as
+\(p\to\infty\) to \(|\sin(\pi u/2)/(\pi u/2)|\). Its maximum on
+that interval is less than one, and each remaining \(p\) has a
+strict bound by compactness.
+
+There are \(\gg\sqrt L/\eta\) disjoint blocks for sufficiently
+large \(L\). By finite Fourier inversion, any event modulo \(M\)
+differs in probability from the uniform distribution by at most
+\(M\exp(-c_1\sqrt L/\eta)=O(\exp(-2\eta\sqrt L))\), on choosing
+\(\eta\) small. The lowest \(b\) digits required for a miss at
+\(q\) have uniform probability \(((q+1)/(2q))^b\).
+Sum these bounds over \(q\) and include the conditioning cost.
+This gives~\eqref{condition}.
+
+The event \(n<\sqrt X\) has probability \(O(p^2 X^{-d_p/2})\)
+by counting strings. Otherwise the only possible contribution up
+to \(\log n\) outside~\eqref{condition}'s exceptional event is \(1/p\),
+which is itself \(O(1/L)\) if \(p>\log n\). Apply the first assertion
+of Theorem~\ref{tail}. For fixed \(p\) this supplies arbitrarily large
+integers with \(f(n)\) arbitrarily close to \(\g+1/p\).
+\end{proof}
+
+\newpage
+\section{Proof and verification scope}\label{sec:scope}
+The \href{\repo}{accompanying repository} contains the article, the
+figure source, the finite checks and the Lean files. The mathematics
+above uses the cited slicing and exponential sum theorems.
+
+\paragraph{Finite argument.}
+The Lean 4 proof in \texttt{formal/Dyadic.lean} treats a finite set
+of nonnegative integers. It bounds the number of occupied children
+and proves the perturbed period test, including translations and
+integer rounding. In \texttt{formal/Kummer.lean}, the theorem
+\texttt{missing\_prime\_bound} takes the primes and exponents at the
+specified levels, the period approximations and the nondivisibility
+hypotheses, and concludes the finite cardinality bound. Here \texttt{missing\_prime\_bound} uses a bound on all
+prefixes starting at zero. For translated intervals,
+\texttt{periods\_to\_blocks} and \texttt{iterated\_bound} give the
+factor equal to the number of occupied prefixes. The elementary
+estimate of at most \(B+2\) prefixes in Section~\ref{sec:witness}
+is used on paper. The formalization does not establish the analytic
+selection of the levels or the asymptotic statements.
+
+\paragraph{Arithmetic.}
+The script \texttt{checks/certify.py} uses rational bounds for
+logarithms. It checks the finite inequalities of Lemma~\ref{price},
+the constants in Theorem~\ref{high} and the series bound for \(\g\).
+Further checks exercise the digit, mask and rescaling arguments on
+finite data. The \href{\repo/tree/main/formal}{formal verification
+guide} describes the axiom audit, the statement mutations and the
+fresh kernel replay.
+
+\paragraph{Attribution.}
+Javi Lopez directed this project and used OpenAI Codex extensively
+for the research, proof development, computations, formalization,
+checking and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{cs} E. Corso and P. Shmerkin.
+\href{https://arxiv.org/abs/2409.04608}{Dynamical self-similarity,
+\(L^q\)-dimensions and Furstenberg slicing in \(\RR^d\)}.
+arXiv:2409.04608, 2024.
+
+\bibitem{egrs} P. Erd\H os, R. L. Graham, I. Z. Ruzsa and E. G. Straus.
+\href{https://fanchung.ucsd.edu/ron/papers/75_03_prime_factors.pdf}{On the prime factors of
+\(\binom{2n}{n}\)}. Math. Comp. \textbf{29} (1975), 83--92.
+
+\bibitem{elon} \texttt{ElonSG}.
+\href{https://github.com/lean4human/L4H-20261214-234919-256D-NondividingPrimeReciprocalsAreUniformlyBounded/issues/2#issuecomment-7721786261}{Comment on issue 2, Nondividing prime reciprocals}, 15 December 2026.
+
+\bibitem{ik} H. Iwaniec and E. Kowalski. \emph{Analytic Number Theory}.
+AMS Colloquium Publications \textbf{53}, 2004.
+
+\bibitem{mori} R. Mori.
+\href{https://doi.org/10.5281/zenodo.24242760}{Almost all primes up
+to \(n\), in the logarithmic sense, divide the central binomial
+coefficient}. Version 2, 15 November 2026.
+
+\bibitem{sander} J. W. Sander.
+\href{https://doi.org/10.1017/S0305004100075927}{On primes not dividing
+binomial coefficients}. Math. Proc. Cambridge Philos. Soc.
+\textbf{113} (1993), 225--232.
+
+\bibitem{tao} T. Tao.
+\href{https://www.erdosproblems.com/forum/thread/377#post-243}{Comment
+on Erd\H os problem 377}, 29 August 2025.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+name = "HalfWindows"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Dyadic"
+
+[[lean_lib]]
+name = "Kummer"
+
+[[lean_lib]]
+name = "Audit"
